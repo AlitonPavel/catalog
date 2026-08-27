@@ -19,3 +19,9 @@ migration:
 
 migrate-down:
 	docker compose run --rm php php yii migrate/down
+
+rbac-migration:
+	docker compose run --rm php php yii migrate --migrationPath=@yii/rbac/migrations
+
+rbac-init:
+	docker compose run --rm php php yii rbac/init

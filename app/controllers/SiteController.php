@@ -119,6 +119,11 @@ class SiteController extends Controller
                 $model->created_at = time();
 
                 if ($model->save()) {
+                    // Устанавливаем роль пользователя
+                    $auth = Yii::$app->authManager;
+                    $userRole = $auth->getRole('user');
+                    $auth->assign($userRole, $model->id);
+
                     Yii::$app->user->login($model, 3600 * 24 * 30);
                     return $this->goHome();
                 }
