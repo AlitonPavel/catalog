@@ -16,3 +16,6 @@ composer-install:
 
 migration:
 	docker compose run --rm php php yii migrate
+
+migrate-down:
+	docker compose run --rm php php yii migrate/down
