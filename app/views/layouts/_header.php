@@ -35,6 +35,11 @@ $items = [
         ],
         'visible' => !Yii::$app->user->isGuest,
     ],
+    [
+        'label' => 'Регистрация',
+        'url' => ['/site/register'],
+        'visible' => Yii::$app->user->isGuest,
+    ],
 ];
 
 ?>

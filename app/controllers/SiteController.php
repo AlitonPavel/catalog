@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace app\controllers;
 
+use app\models\User;
 use Yii;
 use app\models\ContactForm;
 use app\models\LoginForm;
@@ -101,6 +102,34 @@ class SiteController extends Controller
         $model->password = '';
 
         return $this->render('login', ['model' => $model]);
+    }
+
+    /**
+     * Регистрация пользователя
+     */
+    public function actionRegister(): Response|string
+    {
+        $model = new User();
+
+        if ($this->request->isPost) {
+            if ($model->load($this->request->post())) {
+
+                $model->password_hash = Yii::$app->security->generatePasswordHash($model->password);
+                $model->auth_key = Yii::$app->security->generateRandomString();
+                $model->created_at = time();
+
+                if ($model->save()) {
+                    Yii::$app->user->login($model, 3600 * 24 * 30);
+                    return $this->goHome();
+                }
+            }
+        } else {
+            $model->loadDefaultValues();
+        }
+
+        return $this->render('register', [
+            'model' => $model,
+        ]);
     }
 
     /**

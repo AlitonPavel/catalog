@@ -13,9 +13,17 @@ use yii\web\IdentityInterface;
  * @property non-empty-string $password_hash
  * @property non-empty-string $auth_key
  * @property positive-int $created_at
+ * @property non-empty-string|null $password
  */
 class User extends ActiveRecord implements IdentityInterface
 {
+    /**
+     * Пароль, нужен для регистрации пользователя
+     *
+     * @var non-empty-string|null
+     */
+    public ?string $password = null;
+
     /**
      * {@inheritdoc}
      */
@@ -30,7 +38,7 @@ class User extends ActiveRecord implements IdentityInterface
     public function rules()
     {
         return [
-            [['username', 'password_hash', 'auth_key', 'created_at'], 'required'],
+            [['username', 'password_hash', 'auth_key', 'created_at', 'password'], 'required'],
             [['created_at'], 'integer'],
             [['username'], 'string', 'max' => 50],
             [['password_hash'], 'string', 'max' => 255],
@@ -47,6 +55,7 @@ class User extends ActiveRecord implements IdentityInterface
         return [
             'id' => 'Ид',
             'username' => 'Имя',
+            'password' => 'Пароль',
             'password_hash' => 'Пароль',
             'auth_key' => 'Ключ авторизации',
             'created_at' => 'Дата создания',
