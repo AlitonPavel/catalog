@@ -9,3 +9,6 @@
  
 ## Создание сущности
     `docker compose run --rm php php yii gii/model --tableName=<название таблицы> --modelClass=<название класса>`
+
+## Генерация CRUD для сущности
+    `docker compose run --rm php yii gii/crud --modelClass="<класс модели>" --controllerClass="<класс контроллера>" --searchModelClass="<класс фильтрации>"`
