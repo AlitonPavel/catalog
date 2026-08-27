@@ -13,3 +13,6 @@ docker-up:
 
 composer-install:
 	docker compose run --rm php composer install
+
+migration:
+	docker compose run --rm php php yii migrate
