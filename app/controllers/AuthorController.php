@@ -4,6 +4,7 @@ namespace app\controllers;
 
 use app\models\Author;
 use app\models\AuthorSearch;
+use app\models\Subscripe;
 use yii\filters\AccessControl;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
@@ -32,7 +33,7 @@ class AuthorController extends Controller
                     'class' => AccessControl::class,
                     'rules' => [
                         [
-                            'actions' => ['index', 'view'],
+                            'actions' => ['index', 'view', 'subscripe'],
                             'allow' => true,
                             'roles' => ['?', '@'],
                         ],
@@ -123,6 +124,28 @@ class AuthorController extends Controller
         $this->findModel($id)->delete();
 
         return $this->redirect(['index']);
+    }
+
+    /**
+     * Подписаться на автора
+     *
+     * @param positive-int $id
+     */
+    public function actionSubscripe($id)
+    {
+        $author = $this->findModel($id);
+
+        $model = new Subscripe();
+        $model->author_id = $author->id;
+
+        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
+            return $this->redirect(['view', 'id' => $author->id]);
+        }
+
+        return $this->render('subscripe', [
+            'author' => $author,
+            'model' => $model,
+        ]);
     }
 
     /**
