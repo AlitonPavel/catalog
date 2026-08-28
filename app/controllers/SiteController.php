@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace app\controllers;
 
 use app\models\BookSearch;
+use app\models\ReportSearch;
 use app\models\User;
 use Yii;
 use app\models\ContactForm;
@@ -192,5 +193,21 @@ class SiteController extends Controller
     public function actionAbout(): string
     {
         return $this->render('about');
+    }
+
+    /**
+     * Отчет.
+     *
+     * @return string
+     */
+    public function actionReport(): string
+    {
+        $searchModel = new ReportSearch();
+        $dataProvider = $searchModel->search($this->request->queryParams);
+
+        return $this->render('report', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+        ]);
     }
 }

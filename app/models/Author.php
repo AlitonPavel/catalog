@@ -15,6 +15,12 @@ use yii\db\ActiveRecord;
  */
 class Author extends ActiveRecord
 {
+
+    /**
+     * Поле для отчета
+     */
+    public $books_count;
+
     /**
      * {@inheritdoc}
      */
