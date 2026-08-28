@@ -10,6 +10,10 @@ use yii\helpers\Html;
 
 $items = [
     [
+        'label' => 'Книги',
+        'url' => ['/book'],
+    ],
+    [
         'label' => 'Авторы',
         'url' => ['/author'],
     ],

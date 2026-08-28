@@ -3,6 +3,7 @@
 namespace app\models;
 
 use yii\db\ActiveRecord;
+use Yii;
 
 /**
  * Сущность Книга
@@ -77,4 +78,15 @@ class Book extends ActiveRecord
         return $this->hasMany(Author::class, ['id' => 'author_id'])->viaTable('author_books', ['book_id' => 'id']);
     }
 
+    public function afterDelete()
+    {
+        /**
+         * Удаляем обложку при удалении книги
+         */
+        if (file_exists(Yii::getAlias('@webroot/' . $this->photo))) {
+            unlink(Yii::getAlias('@webroot/' . $this->photo));
+        }
+
+        parent::afterDelete();
+    }
 }
